@@ -45,15 +45,17 @@ jobs:
             throw "Published executable was not found at $exe"
           }
 
-          & $exe --help
-          if ($LASTEXITCODE -ne 0) {
-            throw "Published executable failed --help."
+          function Invoke-PublishedExe {
+            param([string[]]$Arguments)
+
+            $process = Start-Process -FilePath $exe -ArgumentList $Arguments -Wait -PassThru -WindowStyle Hidden
+            if ($process.ExitCode -ne 0) {
+              throw "Published executable failed with exit code $($process.ExitCode): $($Arguments -join ' ')"
+            }
           }
 
-          & $exe --version
-          if ($LASTEXITCODE -ne 0) {
-            throw "Published executable failed --version."
-          }
+          Invoke-PublishedExe @("--help")
+          Invoke-PublishedExe @("--version")
 
           $maxBytes = 8MB
           $length = (Get-Item -LiteralPath $exe).Length

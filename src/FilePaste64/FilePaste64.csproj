@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
@@ -19,7 +19,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>FilePaste64</AssemblyName>
     <RootNamespace>FilePaste64</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <WarningsAsErrors>IL2026;IL2070;IL2072;IL2075;IL2077;IL2090;IL3050;IL3053</WarningsAsErrors>
   </PropertyGroup>
 

@@ -36,6 +36,30 @@ function Read-ExpectedHash {
     return $hash.ToUpperInvariant()
 }
 
+function ConvertTo-CommandLineArgument {
+    param([string]$Argument)
+
+    if ($Argument -notmatch "[\s`"]") {
+        return $Argument
+    }
+
+    return '"' + ($Argument -replace '"', '\"') + '"'
+}
+
+function Invoke-FilePaste64 {
+    param(
+        [string]$FilePath,
+        [string[]]$Arguments,
+        [string]$FailureMessage
+    )
+
+    $argumentList = ($Arguments | ForEach-Object { ConvertTo-CommandLineArgument -Argument $_ }) -join " "
+    $process = Start-Process -FilePath $FilePath -ArgumentList $argumentList -Wait -PassThru -WindowStyle Hidden
+    if ($process.ExitCode -ne 0) {
+        throw "$FailureMessage Exit code: $($process.ExitCode)."
+    }
+}
+
 if ([string]::IsNullOrWhiteSpace($Repository)) {
     throw "Repository is required. Use the owner/name format, for example eersonmez/FilePaste64."
 }
@@ -63,19 +87,12 @@ try {
     Move-Item -LiteralPath $downloadedExe -Destination $targetExe -Force
     Unblock-File -LiteralPath $targetExe -ErrorAction SilentlyContinue
 
-    $versionOutput = & $targetExe --version
-    if ($LASTEXITCODE -ne 0) {
-        throw "Installed executable failed to run --version."
-    }
+    Invoke-FilePaste64 -FilePath $targetExe -Arguments @("--version") -FailureMessage "Installed executable failed to run --version."
 
     if (-not $SkipExplorerIntegration) {
-        & $targetExe install --exe $targetExe
-        if ($LASTEXITCODE -ne 0) {
-            throw "Explorer integration install failed."
-        }
+        Invoke-FilePaste64 -FilePath $targetExe -Arguments @("install", "--exe", $targetExe) -FailureMessage "Explorer integration install failed."
     }
 
-    Write-Host $versionOutput
     Write-Host "Installed FilePaste64 to $targetExe"
     if ($SkipExplorerIntegration) {
         Write-Host "Explorer integration was skipped."

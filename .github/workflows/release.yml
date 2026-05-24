@@ -69,9 +69,9 @@ jobs:
             throw "Published executable was not found at $exe"
           }
 
-          & $exe --version
-          if ($LASTEXITCODE -ne 0) {
-            throw "Published executable failed --version."
+          $process = Start-Process -FilePath $exe -ArgumentList @("--version") -Wait -PassThru -WindowStyle Hidden
+          if ($process.ExitCode -ne 0) {
+            throw "Published executable failed --version with exit code $($process.ExitCode)."
           }
 
           $maxBytes = 8MB

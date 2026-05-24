@@ -2,7 +2,7 @@
 
 FilePaste64 copies one Windows file into a Base64 text clipboard envelope and restores it back to a file from that envelope. It is designed for remote desktop and locked-down transfer cases where text clipboard sync is available but file transfer is not.
 
-The published build is a single `win-x64` NativeAOT executable. It installs per-user Explorer context-menu entries under `HKCU` and does not require .NET to be installed on the target computer.
+The published build is a single `win-x64` NativeAOT executable. It installs per-user Explorer context-menu entries under `HKCU`, does not require .NET to be installed on the target computer, and uses the Windows subsystem so Explorer actions do not open a console window.
 
 ## Install
 
@@ -28,7 +28,7 @@ It then runs:
 To install a specific release tag:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File $env:TEMP\install-filepaste64.ps1 -Version v0.1.0
+powershell -ExecutionPolicy Bypass -File $env:TEMP\install-filepaste64.ps1 -Version v0.1.1
 ```
 
 ## Uninstall

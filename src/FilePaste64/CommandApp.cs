@@ -5,7 +5,7 @@ namespace FilePaste64;
 public sealed class CommandApp
 {
     public const string ProductName = "FilePaste64";
-    public const string ProductVersion = "0.1.0";
+    public const string ProductVersion = "0.1.1";
 
     private readonly IClipboard _clipboard;
     private readonly IUserInterface _ui;
